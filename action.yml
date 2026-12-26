@@ -1,0 +1,38 @@
+name: 'AccessFix EU EAA & WCAG 2.2 AA Auditor'
+description: 'Run automated real-DOM WCAG 2.2 AA & EU EAA accessibility audits on every Pull Request via AccessFix on Apify.'
+author: 'SyncForge Cloud Studio'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  apify_token:
+    description: 'Your Apify API token (store as a GitHub Actions Secret, e.g. secrets.APIFY_TOKEN).'
+    required: true
+  urls:
+    description: 'Comma- or newline-separated public HTTPS URLs to audit.'
+    required: true
+  max_pages:
+    description: 'Maximum pages to audit per run (1 to 50). Default 5 to keep CI costs predictable.'
+    required: false
+    default: '5'
+  max_cost_usd:
+    description: 'Hard Apify spend ceiling in USD for this CI run (0.50 to 25.00). Default 5.00.'
+    required: false
+    default: '5.00'
+  fail_on_critical:
+    description: 'Set to "true" to fail the workflow if critical WCAG 2.2 AA issues are found.'
+    required: false
+    default: 'false'
+
+outputs:
+  pages_audited:
+    description: 'Number of pages audited in this run.'
+  critical_issues:
+    description: 'Total critical WCAG 2.2 AA findings detected.'
+  dataset_url:
+    description: 'Link to the full Apify dataset with exact #RRGGBB contrast fixes and HTML/ARIA patches.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'
